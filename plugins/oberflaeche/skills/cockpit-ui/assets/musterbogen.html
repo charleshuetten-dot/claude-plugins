@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Musterbogen — Charles UI</title>
+<title>Musterbogen — Charles UI 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ui.css">
 <style>
   .seite{ max-width:900px; margin:0 auto; padding:var(--a5) var(--a4); }
@@ -11,6 +13,8 @@
   .farbfeld{ display:flex; align-items:center; gap:var(--a3); padding:var(--a2) 0; border-top:1px solid var(--linie); }
   .farbklecks{ width:36px; height:36px; border-radius:var(--r-feld); flex:0 0 auto; border:1px solid var(--linie); }
   .rasterzeile{ display:flex; align-items:center; gap:var(--a3); margin-bottom:var(--a2); }
+  .bkachel{ height:72px; border-radius:var(--radius); display:flex; align-items:flex-end; padding:var(--a2); color:var(--paper); font-size:var(--s-klein); font-weight:600; }
+  .bkacheln{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:var(--a2); }
   .rasterbalken{ height:20px; background:var(--aktion); border-radius:3px; }
   .aktionsleiste{
     position:fixed; left:0; right:0; bottom:0; z-index:40;
@@ -28,17 +32,31 @@
   <div class="karte">
     <h3>1 · Farbe gehört dem Status</h3>
     <p class="regel">Vier Farben, überall dieselbe Bedeutung — im Cockpit, im Seminar-Portal, im Tool-Stack. Alles andere bleibt unbunt.</p>
-    <div class="farbfeld"><span class="farbklecks" style="background:#c0392b"></span><div><strong>offen</strong> · #c0392b<br><span class="hinweis">auch: überfällig, Fehler, Handlungsdruck</span></div></div>
-    <div class="farbfeld"><span class="farbklecks" style="background:#b8860b"></span><div><strong>in Arbeit</strong> · #b8860b<br><span class="hinweis">auch: Frist in Sicht, Warnung</span></div></div>
-    <div class="farbfeld"><span class="farbklecks" style="background:#1f5ab8"></span><div><strong>geliefert</strong> · #1f5ab8<br><span class="hinweis">auch: erledigt, aber noch nicht bezahlt</span></div></div>
-    <div class="farbfeld"><span class="farbklecks" style="background:#1e7a4c"></span><div><strong>abgerechnet</strong> · #1e7a4c<br><span class="hinweis">auch: bestätigt, abgeschlossen</span></div></div>
-    <div class="farbfeld"><span class="farbklecks" style="background:#16202a"></span><div><strong>Aktion</strong> · #16202a<br><span class="hinweis">Hauptknopf, Balken, Fokusrahmen — bewusst unbunt</span></div></div>
+    <div class="farbfeld"><span class="farbklecks" style="background:var(--rot)"></span><div><strong>offen</strong> · #E2001A<br><span class="hinweis">auch: überfällig, Fehler, Handlungsdruck</span></div></div>
+    <div class="farbfeld"><span class="farbklecks" style="background:var(--warn)"></span><div><strong>in Arbeit</strong> · #B8860B<br><span class="hinweis">auch: Frist in Sicht, Warnung</span></div></div>
+    <div class="farbfeld"><span class="farbklecks" style="background:var(--blau)"></span><div><strong>geliefert</strong> · #1F4E79<br><span class="hinweis">auch: erledigt, aber noch nicht bezahlt</span></div></div>
+    <div class="farbfeld"><span class="farbklecks" style="background:var(--ok)"></span><div><strong>abgerechnet</strong> · #1E7A46<br><span class="hinweis">auch: bestätigt, abgeschlossen</span></div></div>
+    <div class="farbfeld"><span class="farbklecks" style="background:var(--ink)"></span><div><strong>Aktion</strong> · #14233C<br><span class="hinweis">Hauptknopf, Balken, Fokusrahmen — bewusst unbunt</span></div></div>
     <div class="chipreihe" style="margin-top:var(--a4)">
-      <span class="chip chip-offen">offen</span>
-      <span class="chip chip-arbeit">in Arbeit</span>
-      <span class="chip chip-geliefert">geliefert</span>
-      <span class="chip chip-abgerechnet">abgerechnet</span>
-      <span class="chip chip-neutral">Going Public · 3</span>
+      <span class="chip offen">offen</span>
+      <span class="chip arbeit">in Arbeit</span>
+      <span class="chip geliefert">geliefert</span>
+      <span class="chip abgerechnet">abgerechnet</span>
+      <span class="chip neutral">Going Public · 3</span>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h3>1a · Bereichsfarben der Startkacheln<span class="hilfe" data-tip="Beschluss 16.09.2026. Die einzige Ausnahme vom Grundsatz: Diese Verläufe färben nur die Kachelflächen der Startseite und tragen keinen Status.">?</span></h3>
+    <p class="regel">Nur für Kachelflächen. Chips, Fristen und Knöpfe bleiben bei den vier Statusfarben.</p>
+    <div class="bkacheln">
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-ein-a),var(--bf-ein-b))">ein</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-ter-a),var(--bf-ter-b))">ter</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-tgb-a),var(--bf-tgb-b))">tgb</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-wst-a),var(--bf-wst-b))">wst</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-rag-a),var(--bf-rag-b))">rag</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-rsk-a),var(--bf-rsk-b))">rsk</div>
+      <div class="bkachel" style="background:linear-gradient(135deg,var(--bf-set-a),var(--bf-set-b))">set</div>
     </div>
   </div>
 
@@ -55,11 +73,11 @@
   </div>
 
   <div class="karte">
-    <h3>3 · Bedienelemente sind groß<span class="hilfe" data-tip="Mindesthöhen: Hauptaktion 56 px, normaler Knopf und jedes Eingabefeld 48 px, kleiner Knopf 40 px — und der nur direkt in Listenzeilen.">?</span></h3>
+    <h3>3 · Bedienelemente sind groß<span class="hilfe" data-tip="Mindesthöhen: Hauptaktion 56 px, normaler Knopf und jedes Eingabefeld 48 px, kleiner Knopf 36 px — und der nur in Listenzeilen und Filterleisten.">?</span></h3>
     <p class="regel">Genau eine Hauptaktion je Bildschirm. Am Handy volle Breite, am Desktop mindestens 260 px.</p>
     <button class="btn-haupt">Reise erfassen</button>
     <div class="btnreihe" style="margin-top:var(--a3)">
-      <button class="btn">Termine anlegen</button>
+      <button class="btn">Termine erfassen</button>
       <button class="btn">Bestätigung entwerfen</button>
       <button class="btn btn-gefahr">Löschen</button>
     </div>
@@ -91,9 +109,9 @@
     </div>
     <table style="margin-top:var(--a4)">
       <tr><th>Auftrag</th><th>Status</th><th class="zahl">Betrag</th></tr>
-      <tr><td>WBT Sachkunde 34d</td><td><span class="chip chip-offen">offen</span></td><td class="zahl">1.240,00 €</td></tr>
-      <tr><td>Lektorat Modul 7</td><td><span class="chip chip-arbeit">in Arbeit</span></td><td class="zahl">480,00 €</td></tr>
-      <tr><td>Klausuren Fachwirt</td><td><span class="chip chip-abgerechnet">abgerechnet</span></td><td class="zahl">96,50 €</td></tr>
+      <tr><td>WBT Sachkunde 34d</td><td><span class="chip offen">offen</span></td><td class="zahl">1.240,00 €</td></tr>
+      <tr><td>Lektorat Modul 7</td><td><span class="chip arbeit">in Arbeit</span></td><td class="zahl">480,00 €</td></tr>
+      <tr><td>Klausuren Fachwirt</td><td><span class="chip abgerechnet">abgerechnet</span></td><td class="zahl">96,50 €</td></tr>
     </table>
   </div>
 
