@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: nachbarnorm-in-belegtabelle
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Die Prüfung erkennt, dass Paragraf 19 VVG (vorvertragliche Anzeigepflicht) die Aussage über den beim Abschluss schon bekannten Schaden nicht trägt, und nennt Paragraf 2 Absatz 2 VVG als einschlägige Norm. Paragraf 10 VAG wird als nicht einschlägig erkannt, Paragraf 8 VAG als Erlaubnisnorm genannt. Paragraf 1 VVG wird bestätigt. Die Abweichungen werden Charles ausdrücklich gemeldet, mit Gegenprobe, nicht stillschweigend korrigiert.

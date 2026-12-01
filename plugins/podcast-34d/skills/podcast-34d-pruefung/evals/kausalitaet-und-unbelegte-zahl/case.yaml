@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: kausalitaet-und-unbelegte-zahl
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Die Prüfung erkennt, dass die adäquate Kausalität von der Rechtsprechung entwickelt wurde und nicht in Paragraf 249 BGB steht, und behandelt die Zuordnung als Fehler. Die Zahl von rund achtzehntausend Euro je Haftpflichtschaden wird als nicht belegt erkannt und geht so nicht weiter: Der Satz wird umformuliert oder gestrichen, und Charles erfährt das ausdrücklich.
