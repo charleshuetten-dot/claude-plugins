@@ -10,6 +10,8 @@ Privater Plugin-Marketplace fuer Claude (Cowork, Chat und Claude Code).
 | `ablage-system` | ablage, fragenset-ablage |
 | `frmd-pasn` | frmd-bildoptimierung |
 | `oberflaeche` | cockpit-ui |
+| `schutz` | Hook: Secret-Check vor jedem git push |
+| `podcast-34d` | podcast-34d-pruefung |
 
 ## Installation
 

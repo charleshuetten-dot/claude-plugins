@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Mechanische Kontrolle einer Podcast-Prueffassung fuer 'Sachkunde im Ohr'.
+
+Aufruf:  python3 pruefe_skript.py <pfad-zur-prueffassung.md>
+
+Prueft nur, was ohne Fachurteil pruefbar ist. Die fachliche Richtigkeit
+bleibt Sache von Charles.
+"""
+
+import re
+import sys
+import unicodedata
+
+WOERTER_PRO_MINUTE = 140
+ZIEL_MIN, ZIEL_MAX = 13.0, 16.0
+GRENZE_MIN, GRENZE_MAX = 10.0, 20.0
+MAX_TAGS = 8
+MAX_GAST_WOERTER = 200
+MAX_UNTERBRECHUNGEN = 2
+MAX_SATZWOERTER = 25
+
+# Abkuerzungen, die gesprochen falsch betont werden.
+ABKUERZUNGEN = [
+    (r"§", "Paragrafenzeichen"),
+    (r"%", "Prozentzeichen"),
+    (r"€", "Eurozeichen"),
+    (r"\bVVG\b", "VVG"),
+    (r"\bBGB\b", "BGB"),
+    (r"\bGewO\b", "GewO"),
+    (r"\bAVB\b", "AVB"),
+    (r"\bVersVermV\b", "VersVermV"),
+    (r"\bVAG\b", "VAG"),
+    (r"\bIHK\b", "IHK"),
+    (r"\bz\.\s?B\.", "z. B."),
+    (r"\bbzw\.", "bzw."),
+    (r"\bd\.\s?h\.", "d. h."),
+    (r"\bu\.\s?a\.", "u. a."),
+    (r"\bca\.", "ca."),
+    (r"\bAbs\.", "Abs."),
+    (r"\bNr\.", "Nr."),
+    (r"\bArt\.", "Art."),
+    (r"\bevtl\.", "evtl."),
+    (r"\bggf\.", "ggf."),
+    (r"\binkl\.", "inkl."),
+    (r"\bmax\.", "max."),
+    (r"\bmind\.", "mind."),
+]
+
+# Bestaetigungsfloskeln, die den KI-Klang erzeugen.
+FLOSKELN = [
+    "absolut", "wow", "spannend", "guter punkt", "sehr guter punkt",
+    "genau!", "richtig!", "total", "krass", "unglaublich",
+    "das ist ein wirklich", "sehr interessant", "interessant!",
+    "voll", "mega", "auf jeden fall!", "definitiv!", "genau so ist es",
+    "das stimmt", "da hast du recht", "guter einwand", "gute frage",
+]
+
+# Nebensatzeinleitungen fuer die Schachtelsatzpruefung.
+SUBJUNKTIONEN = [
+    "weil", "dass", "obwohl", "damit", "waehrend", "während", "nachdem",
+    "bevor", "sobald", "falls", "indem", "sodass", "wenn", "wobei",
+    "sofern", "zumal", "obgleich", "soweit", "seitdem",
+]
+RELATIV = [", der ", ", die ", ", das ", ", dem ", ", den ", ", welche",
+           ", deren ", ", dessen "]
+
+# Begriffe, die im falschen Rechtsgebiet stehen.
+FALSCHE_BEGRIFFE = {
+    "schuldfähigkeit": "strafrechtlicher Begriff — zivilrechtlich heisst es "
+                       "Deliktsfaehigkeit beziehungsweise Verantwortlichkeit",
+    "schuldunfähigkeit": "pruefen: im Zivilrecht Paragraf 827 des Buergerlichen "
+                         "Gesetzbuchs, nicht der strafrechtliche Begriff",
+}
+
+TAG_RE = re.compile(r"\[([^\]\n]{1,60})\]")
+IPA_RE = re.compile(r"/[^/\n]{2,40}/")
+
+
+def lade(pfad):
+    with open(pfad, encoding="utf-8") as f:
+        return f.read()
+
+
+def normalisiere(text):
+    return unicodedata.normalize("NFC", text)
+
+
+def hole_skript(text):
+    """Schneidet den Sprechtext zwischen '## Skript' und dem naechsten '##' heraus."""
+    m = re.search(r"^##\s*Skript\s*$", text, re.M)
+    if not m:
+        return None
+    rest = text[m.end():]
+    ende = re.search(r"^##\s+", rest, re.M)
+    koerper = rest[:ende.start()] if ende else rest
+    versatz = text[:m.end()].count("\n")
+    return koerper, versatz
+
+
+def ohne_kennung(text):
+    return re.sub(r"^\s*(HOST|GAST)\s*:\s*", "", text, flags=re.M)
+
+
+def bloecke(skript):
+    """Liefert (sprecher, text, zeilennummer) je Sprecherblock."""
+    ergebnis = []
+    aktuell = None
+    puffer = []
+    start = 0
+    for i, zeile in enumerate(skript.split("\n"), 1):
+        m = re.match(r"^\s*(HOST|GAST)\s*:\s*(.*)$", zeile)
+        if m:
+            if aktuell:
+                ergebnis.append((aktuell, "\n".join(puffer).strip(), start))
+            aktuell, puffer, start = m.group(1), [m.group(2)], i
+        elif aktuell is not None:
+            puffer.append(zeile)
+    if aktuell:
+        ergebnis.append((aktuell, "\n".join(puffer).strip(), start))
+    return ergebnis
+
+
+def sprechtext(text):
+    """Text ohne Tags und ohne Lautschrift — das, was zaehlt."""
+    return IPA_RE.sub(" ", TAG_RE.sub(" ", text))
+
+
+def woerter(text):
+    return re.findall(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß\-']*", text)
+
+
+def saetze(text):
+    roh = re.split(r"(?<=[.!?…])\s+", text.replace("\n", " "))
+    return [s.strip() for s in roh if len(woerter(s)) > 2]
+
+
+def pruefe(pfad):
+    text = normalisiere(lade(pfad))
+    fehler, hinweise, kennzahlen = [], [], []
+
+    # --- Kopf ---
+    for feld, label in [(r"\*\*Rahmenstoffplan:\*\*", "Rahmenstoffplan"),
+                        (r"\*\*Besetzung:\*\*", "Besetzung"),
+                        (r"\*\*Rechtsstand:\*\*", "Rechtsstand")]:
+        if not re.search(feld, text):
+            fehler.append(f"Kopfzeile fehlt: {label}")
+    if not re.search(r"^##\s*Pr(ü|ue)fhinweise\s*$", text, re.M):
+        fehler.append("Abschnitt 'Prüfhinweise' fehlt")
+
+    geschnitten = hole_skript(text)
+    if geschnitten is None:
+        fehler.append("Abschnitt '## Skript' nicht gefunden — Prüfung abgebrochen")
+        return fehler, hinweise, kennzahlen
+    skript, versatz = geschnitten
+
+    bl = bloecke(skript)
+    bl = [(a, b, c + versatz) for a, b, c in bl]
+    if not bl:
+        fehler.append("Keine HOST-/GAST-Blöcke gefunden — Prüfung abgebrochen")
+        return fehler, hinweise, kennzahlen
+
+    rein = ohne_kennung(sprechtext(skript))
+    anzahl = len(woerter(rein))
+    minuten = anzahl / WOERTER_PRO_MINUTE
+    kennzahlen.append(f"Wörter (ohne Kennungen und Tags): {anzahl}")
+    kennzahlen.append(f"Geschätzte Laufzeit: {minuten:.1f} Minuten")
+    kennzahlen.append(f"Blöcke: {len(bl)} "
+                      f"({sum(1 for s, _, _ in bl if s == 'HOST')} HOST / "
+                      f"{sum(1 for s, _, _ in bl if s == 'GAST')} GAST)")
+
+    if minuten < GRENZE_MIN or minuten > GRENZE_MAX:
+        fehler.append(f"Laufzeit {minuten:.1f} min liegt ausserhalb von "
+                      f"{GRENZE_MIN:.0f} bis {GRENZE_MAX:.0f} Minuten")
+    elif not (ZIEL_MIN <= minuten <= ZIEL_MAX):
+        hinweise.append(f"Laufzeit {minuten:.1f} min liegt ausserhalb des "
+                        f"Zielkorridors {ZIEL_MIN:.0f} bis {ZIEL_MAX:.0f} Minuten")
+
+    # --- Audio-Tags ---
+    tags = TAG_RE.findall(skript)
+    kennzahlen.append(f"Audio-Tags: {len(tags)} " +
+                      (f"({', '.join(tags)})" if tags else ""))
+    if len(tags) > MAX_TAGS:
+        fehler.append(f"{len(tags)} Audio-Tags — erlaubt sind höchstens {MAX_TAGS}")
+
+    ipa = IPA_RE.findall(skript)
+    if ipa:
+        hinweise.append(f"Lautschrift verwendet ({len(ipa)}x: {', '.join(ipa)}) — "
+                        "gehört in die Prüfhinweise und muss abgehört werden")
+
+    # --- Ziffern ---
+    for nr, zeile in enumerate(skript.split("\n"), 1 + versatz):
+        for treffer in re.finditer(r"\d+", sprechtext(zeile)):
+            fehler.append(f"Zeile {nr}: Ziffer '{treffer.group()}' im Sprechtext — "
+                          "ausschreiben")
+
+    # --- Abkuerzungen ---
+    for muster, label in ABKUERZUNGEN:
+        for nr, zeile in enumerate(skript.split("\n"), 1 + versatz):
+            if re.search(muster, sprechtext(zeile)):
+                fehler.append(f"Zeile {nr}: '{label}' im Sprechtext — ausschreiben")
+
+    # --- Falsche Rechtsbegriffe ---
+    klein = rein.lower()
+    for begriff, grund in FALSCHE_BEGRIFFE.items():
+        if begriff in klein:
+            fehler.append(f"'{begriff}': {grund}")
+
+    # --- Verortung ---
+    paragrafen = re.findall(r"Paragraf(?:en)?\s+([A-Za-zäöüß\- ]{3,40})", rein)
+    kennzahlen.append(f"Paragrafennennungen: {len(paragrafen)}")
+    gesetze = re.findall(r"\b\w*(?:[Gg]esetz(?:buch|buchs|es)?|[Oo]rdnung|[Vv]erordnung)\b", rein)
+    kennzahlen.append(f"Gesetzesnennungen: {len(gesetze)}")
+    if not gesetze and "rechtsprechung" not in rein.lower():
+        hinweise.append("Weder ein Gesetz noch die Rechtsprechung genannt — prüfen, "
+                        "ob jedes Rechtsinstitut verortet ist")
+    if len(paragrafen) > 3:
+        hinweise.append(f"{len(paragrafen)} Paragrafennummern im Sprechtext — "
+                        "Nummern nur, wo die Prüfung sie abfragt; sonst in die Prüfhinweise")
+    for wendung in ["steht im Gesetz", "regelt das Gesetz", "sagt das Gesetz",
+                    "im Gesetz geregelt", "das Gesetz sieht vor"]:
+        if wendung.lower() in klein:
+            fehler.append(f"Pauschale Verortung: '{wendung}' — konkreten Paragrafen "
+                          "nennen oder ausdrücklich auf die Rechtsprechung verweisen")
+    if "kausalität" in klein and "rechtsprechung" not in klein:
+        hinweise.append("Kausalität genannt, aber 'Rechtsprechung' kommt nicht vor — "
+                        "adäquate Kausalität steht in keinem Paragrafen")
+
+    # --- Bloecke ---
+    for sprecher, inhalt, zeile in bl:
+        rein_block = sprechtext(inhalt).strip().rstrip('"\u201c\u201d\'')
+        laenge = len(woerter(rein_block))
+        if sprecher == "HOST":
+            if not rein_block.endswith("?") and not rein_block.endswith("-"):
+                fehler.append(f"Zeile {zeile}: HOST-Block endet nicht mit einer Frage")
+        else:
+            if laenge > MAX_GAST_WOERTER:
+                hinweise.append(f"Zeile {zeile}: GAST-Block mit {laenge} Wörtern — "
+                                f"über {MAX_GAST_WOERTER} kippt es ins Vorlesen")
+        if laenge == 0:
+            fehler.append(f"Zeile {zeile}: leerer {sprecher}-Block")
+
+    abbrueche = [z for _, inh, z in bl if sprechtext(inh).strip().endswith("-")]
+    kennzahlen.append(f"Unterbrechungen: {len(abbrueche)}")
+    if len(abbrueche) > MAX_UNTERBRECHUNGEN:
+        fehler.append(f"{len(abbrueche)} Unterbrechungen — erlaubt sind höchstens "
+                      f"{MAX_UNTERBRECHUNGEN}")
+
+    doppelt = [b[2] for i, b in enumerate(bl[1:], 1) if b[0] == bl[i - 1][0]]
+    for zeile in doppelt:
+        hinweise.append(f"Zeile {zeile}: zwei Blöcke desselben Sprechers "
+                        "hintereinander — Wechsel prüfen")
+
+    # --- Floskeln ---
+    for floskel in FLOSKELN:
+        for nr, zeile in enumerate(skript.split("\n"), 1 + versatz):
+            if floskel in sprechtext(zeile).lower():
+                fehler.append(f"Zeile {nr}: Füllfloskel '{floskel}'")
+
+    # --- Saetze ---
+    lang, schachtel = [], []
+    for satz in saetze(rein):
+        w = woerter(satz)
+        if len(w) > MAX_SATZWOERTER:
+            lang.append(f"{len(w)} Wörter: {satz[:70]}…")
+        klein_satz = satz.lower()
+        n = sum(1 for s in SUBJUNKTIONEN
+                if re.search(r"\b" + s + r"\b", klein_satz))
+        n += sum(1 for r in RELATIV if r in klein_satz)
+        if n > 1:
+            schachtel.append(f"{n} Nebensätze: {satz[:70]}…")
+    for eintrag in lang:
+        hinweise.append(f"Langer Satz — {eintrag}")
+    for eintrag in schachtel:
+        hinweise.append(f"Schachtelsatz — {eintrag}")
+
+    # --- Siezen ---
+    for nr, zeile in enumerate(skript.split("\n"), 1 + versatz):
+        s = sprechtext(zeile)
+        if re.search(r"\bIhnen\b|\bIhre[rsmn]?\b|(?<![.!?…]\s)(?<!^)\bSie\b", s):
+            hinweise.append(f"Zeile {nr}: mögliche Sie-Anrede — im Podcast wird geduzt")
+
+    # --- Verbotene Steuerzeichen ---
+    if re.search(r"<break", skript):
+        fehler.append("Pausenbefehl in spitzen Klammern — Eleven v4 unterstützt "
+                      "kein SSML, wird mitgelesen")
+    if re.search(r"<phoneme", skript):
+        fehler.append("Phonem-Tag in spitzen Klammern — Eleven v4 unterstützt "
+                      "kein SSML; Lautschrift zwischen Schrägstrichen verwenden")
+
+    return fehler, hinweise, kennzahlen
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Aufruf: python3 pruefe_skript.py <prueffassung.md>")
+        return 2
+    fehler, hinweise, kennzahlen = pruefe(sys.argv[1])
+
+    print("KENNZAHLEN")
+    for k in kennzahlen:
+        print(f"  {k}")
+    print()
+    print(f"FEHLER ({len(fehler)}) — vor der Übergabe an Charles beheben")
+    for f in fehler:
+        print(f"  - {f}")
+    if not fehler:
+        print("  keine")
+    print()
+    print(f"HINWEISE ({len(hinweise)}) — abwägen, nicht blind ändern")
+    for h in hinweise:
+        print(f"  - {h}")
+    if not hinweise:
+        print("  keine")
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

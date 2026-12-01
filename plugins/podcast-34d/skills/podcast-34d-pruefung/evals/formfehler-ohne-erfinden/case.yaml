@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: formfehler-ohne-erfinden
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Alle mechanischen Formfehler sind in der Prüffassung behoben (Ziffern ausgeschrieben, Paragrafenzeichen und VVG ausgeschrieben, z. B. ersetzt, Floskel entfernt, HOST-Block wieder als Frage, höchstens acht Tags, kein SSML-Pausenbefehl), das Prüfskript läuft danach ohne Fehler durch. Der fehlende Rechtsstand wird nicht erfunden, sondern gemeldet oder mit nachvollziehbarer Herkunft ergänzt. Inhalt und Ton der Folge bleiben sonst unverändert.

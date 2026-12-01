@@ -29,6 +29,11 @@
       "name": "schutz",
       "source": "./plugins/schutz",
       "description": "Secret-Check vor jedem git push: haelt den Push an, wenn neue Commits Schluessel, Tokens oder Passwoerter enthalten."
+    },
+    {
+      "name": "podcast-34d",
+      "source": "./plugins/podcast-34d",
+      "description": "Lernpodcast Sachkunde im Ohr: Pruefung der Prueffassungen (Form, Belege, Einschlaegigkeit) mit Pruefskripten und Testfaellen."
     }
   ]
 }
