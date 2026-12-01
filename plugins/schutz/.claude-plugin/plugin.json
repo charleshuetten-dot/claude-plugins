@@ -1,0 +1,5 @@
+{
+  "name": "schutz",
+  "description": "Sucht vor jedem git push in den neuen Commits nach Schluesseln, Tokens und Passwoertern und haelt den Push an, wenn etwas auffaellt.",
+  "author": { "name": "Charles Huetten" }
+}
