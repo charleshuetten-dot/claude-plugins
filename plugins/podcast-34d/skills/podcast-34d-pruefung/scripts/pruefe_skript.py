@@ -19,6 +19,11 @@ MAX_GAST_WOERTER = 200
 MAX_UNTERBRECHUNGEN = 2
 MAX_SATZWOERTER = 25
 
+# Outro: letzter HOST-Block jeder Folge, eigener dritter Teil. Fester Anfang,
+# danach der wechselnde Schlusssatz. Eingefuehrt am 2. Dezember 2026.
+OUTRO_ANFANG = "Das war Sachkunde im Ohr. Was bei mir hängen bleibt:"
+MAX_OUTRO_WOERTER = 30
+
 # Abkuerzungen, die gesprochen falsch betont werden.
 ABKUERZUNGEN = [
     (r"§", "Paragrafenzeichen"),
@@ -225,12 +230,56 @@ def pruefe(pfad):
         hinweise.append("Kausalität genannt, aber 'Rechtsprechung' kommt nicht vor — "
                         "adäquate Kausalität steht in keinem Paragrafen")
 
+    # --- Outro ---
+    outro_index = None
+    kopf = text[:text.find(skript)] if skript in text else text
+    hat_outro_zeile = re.search(r"^\*\*Outro:\*\*", kopf, re.M) is not None
+    hat_schnitt_zeile = re.search(r"^\*\*Schnitt:\*\*", kopf, re.M) is not None
+    kandidaten = [i for i, (s, inh, _) in enumerate(bl)
+                  if sprechtext(inh).strip().startswith("Das war Sachkunde im Ohr")]
+    if hat_outro_zeile:
+        if not kandidaten:
+            fehler.append("Kopfzeile Outro vorhanden, aber kein Block beginnt mit "
+                          "'Das war Sachkunde im Ohr' — das Vertonungsskript bricht ab")
+        else:
+            outro_index = kandidaten[-1]
+            o_sprecher, o_inhalt, o_zeile = bl[outro_index]
+            o_text = sprechtext(o_inhalt).strip()
+            if outro_index != len(bl) - 1:
+                fehler.append(f"Zeile {o_zeile}: Das Outro muss der letzte Block sein")
+            if o_sprecher != "HOST":
+                fehler.append(f"Zeile {o_zeile}: Das Outro spricht Nora — Kennung HOST")
+            if not o_text.startswith(OUTRO_ANFANG):
+                fehler.append(f"Zeile {o_zeile}: Das Outro beginnt nicht mit dem festen "
+                              f"Anfang '{OUTRO_ANFANG}'")
+            rest = o_text[len(OUTRO_ANFANG):] if o_text.startswith(OUTRO_ANFANG) else ""
+            if o_text.startswith(OUTRO_ANFANG) and len(woerter(rest)) < 3:
+                fehler.append(f"Zeile {o_zeile}: Nach dem festen Anfang fehlt der Schlusssatz")
+            if TAG_RE.search(o_inhalt):
+                hinweise.append(f"Zeile {o_zeile}: Audio-Tag im Outro — Nora lacht nicht "
+                                "über die eigene Pointe")
+            n_outro = len(woerter(o_text))
+            kennzahlen.append(f"Outro: {n_outro} Wörter")
+            if n_outro > MAX_OUTRO_WOERTER:
+                hinweise.append(f"Zeile {o_zeile}: Outro mit {n_outro} Wörtern — "
+                                f"über {MAX_OUTRO_WOERTER} wird es länger als rund zwölf Sekunden")
+            hinweise.append(f"Zeile {o_zeile}: Der Schlusssatz ist belegpflichtig wie jeder "
+                            "andere — in die Belegtabelle aufnehmen")
+    elif kandidaten:
+        fehler.append(f"Zeile {bl[kandidaten[-1]][2]}: Outro-Block gefunden, aber die "
+                      "Kopfzeile **Outro:** fehlt — das Vertonungsskript trennt ihn nicht ab")
+    elif hat_schnitt_zeile:
+        hinweise.append("Kein Outro — seit dem 2. Dezember 2026 endet jede Folge mit "
+                        "Noras Schlusssatz (Kopfzeile **Outro:** und letzter HOST-Block)")
+
     # --- Bloecke ---
-    for sprecher, inhalt, zeile in bl:
+    for index, (sprecher, inhalt, zeile) in enumerate(bl):
         rein_block = sprechtext(inhalt).strip().rstrip('"\u201c\u201d\'')
         laenge = len(woerter(rein_block))
         if sprecher == "HOST":
-            if not rein_block.endswith("?") and not rein_block.endswith("-"):
+            if index == outro_index:
+                pass  # das Outro endet auf der Pointe, nicht auf einer Frage
+            elif not rein_block.endswith("?") and not rein_block.endswith("-"):
                 fehler.append(f"Zeile {zeile}: HOST-Block endet nicht mit einer Frage")
         else:
             if laenge > MAX_GAST_WOERTER:

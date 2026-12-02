@@ -31,7 +31,8 @@ nichts, nur damit die Liste leer wird. Rückgabewert 1, solange Fehler offen sin
 | Mehr als acht Audio-Tags | Darüber wird die Betonung unruhig |
 | Ziffern im Sprechtext | Werden falsch betont, auch Jahreszahlen |
 | Abkürzungen und Symbole | Paragrafenzeichen, Prozent, Euro, Gesetzeskürzel |
-| HOST-Block ohne Fragezeichen | Die steigende Betonung trägt den Sprecherwechsel — Ausnahme: der Block bricht als Unterbrechung mit Bindestrich ab |
+| HOST-Block ohne Fragezeichen | Die steigende Betonung trägt den Sprecherwechsel — Ausnahmen: der Block bricht als Unterbrechung mit Bindestrich ab, oder er ist das Outro |
+| Outro fehlerhaft | Kopfzeile **Outro:** ohne passenden Block oder umgekehrt, Outro nicht letzter Block, nicht HOST, nicht mit dem festen Anfang „Das war Sachkunde im Ohr. Was bei mir hängen bleibt:“, oder ohne Schlusssatz danach — das Vertonungsskript trennt den dritten Teil sonst nicht ab |
 | Mehr als zwei Unterbrechungen | Darüber wird der Dialog unruhig |
 | Füllfloskeln | Der hörbare KI-Klang |
 | Pauschale Verortung | „Das steht im Gesetz" ohne konkreten Paragrafen |
@@ -39,10 +40,17 @@ nichts, nur damit die Liste leer wird. Rückgabewert 1, solange Fehler offen sin
 | Befehle in spitzen Klammern | Eleven v4 unterstützt kein SSML |
 | Fehlender Kopf (Rahmenstoffplan, Besetzung, Rechtsstand) oder fehlende Prüfhinweise | Lieferformat unvollständig |
 
-Hinweise: Laufzeit ausserhalb des Zielkorridors, lange Sätze, Schachtelsätze,
+Hinweise: fehlendes Outro, Outro über dreißig Wörter, Audio-Tag im Outro,
+Laufzeit ausserhalb des Zielkorridors, lange Sätze, Schachtelsätze,
 GAST-Blöcke über zweihundert Wörtern, doppelte Sprecher, Sie-Verdacht,
 Lautschrift, weder Gesetz noch Rechtsprechung genannt, mehr als drei
 Paragrafennummern im Sprechtext, Kausalität ohne Verweis auf die Rechtsprechung.
+
+Seit dem 2. Dezember 2026 endet jede Folge mit Noras Outro: fester Anfang,
+danach ein Schlusssatz, der je Folge wechselt. Der Schlusssatz steht nie von
+selbst auf der Belegliste, ist aber belegpflichtig wie jeder andere Satz — er
+darf nichts behaupten, was die Folge nicht gesagt und belegt hat. Von Hand in die
+Belegtabelle aufnehmen.
 
 Paragrafennummern gehören nur in den Sprechtext, wenn die Prüfung sie abfragt.
 Die volle Fundstelle steht in den Prüfhinweisen — Stufe 2 prüft sie dort, nicht
