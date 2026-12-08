@@ -1,6 +1,6 @@
 ---
 name: ablage
-description: Legt Dateien fuer Charles ab, benennt sie einheitlich und findet sie wieder. Nutze ihn, wenn etwas erstellt, gespeichert, umbenannt, verschoben oder gesucht wird, auch bei der Frage, wo etwas liegt.
+description: Legt Dateien fuer Charles ab, benennt sie einheitlich und findet sie wieder, und gibt die Ordnung fuer sein Optima-Postfach und den Kalender vor. Nutze ihn, wenn etwas erstellt, gespeichert, umbenannt, verschoben oder gesucht wird, auch bei der Frage, wo etwas liegt, und bei jeder Arbeit an Outlook-Ordnern, Regeln, Kategorien oder Kalenderterminen.
 ---
 
 # Ablage
@@ -190,3 +190,93 @@ Einzige Ausnahme: Ist nur die Gesellschaft unklar, `Allgemein` verwenden.
 - **DIHK-Klausuren** → `Dozentur/DIHK/<Thema>/Klausuren/`, nicht unter `Kurse/`
 - **Kundenfälle der Sachkundeprüfungen** → in den jeweiligen Ordner unter
   `Dozentur/IHK-Sachkundeprüfungen/`
+
+## Postfach (Optima-Konto, Outlook)
+
+Gilt für `charles.huetten@optima.ag`. Das Postfach von Lars Tettenborn wird nicht
+angefasst. Den aktuellen Stand der Regeln führt das Claude-Projekt
+„Optima Workflows" in `stand.md`; dort zuerst nachsehen.
+
+### Ordner
+
+```
+Posteingang                nur offene Vorgänge, keine Unterordner
+01 Optima
+02 SCC
+03 Dozentur
+   ├── DIHK
+   ├── IHK
+   ├── BWV/{34d Sachkunde, BaPro, Prüfungen IHK, Webko}
+   ├── Going Public
+   ├── Global Finanz
+   └── Dozenten Cockpit/Erledigt
+04 FRMD PASN
+05 Projekte
+06 Belege/{Rechnungen, Abrechnungen}
+07 Lesestoff
+08 Benachrichtigungen
+Archiv/Altbestand bis 2025  Alt- und Importbestand, unverändert
+```
+
+Keine neuen Ordner auf oberster Ebene. Neue Unterordner nur, wenn ein
+Auftraggeber oder Thema dauerhaft eigenes Mailaufkommen hat, und nur nach
+Rückfrage. Regeln verweisen per Ordner-ID; Umbenennen oder Verschieben bricht
+sie nicht.
+
+### Grundsätze
+
+- **Der Posteingang ist die Aufgabenliste.** Offene Vorgänge bleiben dort und
+  tragen die Kategorie `Aktion` (selbst tun) oder `Warten` (andere sind dran).
+  Erledigtes wird **archiviert**, nicht gelöscht.
+- **Regeln: Maschine wird verschoben, Mensch bleibt im Posteingang.**
+  Newsletter, Systemmeldungen und Werbung dürfen per Regel in 07/08 oder einen
+  Dach-Ordner wandern. Mails von Menschen (Kunden, Versicherer, Steuerberater,
+  IHK, DIHK, Akademien) bekommen per Regel nur ihre Firmenkategorie und bleiben
+  im Posteingang.
+- **Belege:** Die Regeln „Beleg Eingangsrechnung" und „Beleg
+  Provisionsabrechnung" stehen ganz oben in der Liste, kopieren nach
+  `06 Belege` und setzen die Kategorie `Beleg`. Sie dürfen nicht unter Regeln
+  rutschen, die „Verarbeitung weiterer Regeln beenden".
+- **Neue Regeln** vorher mit Namen nennen und bestätigen lassen; jede Regel
+  bekommt einen sprechenden Namen.
+- **Löschen** von Mails, Ordnern oder Regeln nur nach ausdrücklicher Zustimmung.
+  „Gelöschte Elemente" leert nur Charles.
+
+### Kategorien
+
+- Firmen: `Optima`, `SCC`, `Dozentur`, `BWV Rheinland`, `Going Public Akademie`,
+  `Global Finanz`, `FRMD PASN`, `Projekte`, `Kundenvorgang`
+- Status: `Aktion`, `Warten`, `Beleg`
+- Kategorienamen enthalten weder Doppelpunkt noch Komma.
+
+### Technische Grenzen
+
+- Der Microsoft-365-Connector kann keine Ordner anlegen, verschieben oder
+  umbenennen, keine Fähnchen setzen, keine Regeln auflisten und keine Kategorien
+  an Kalenderterminen setzen. Dafür Outlook Web im Browser nutzen.
+- Die vollständige Regelliste zeigt nur Outlook Web (Einstellungen → E-Mail →
+  Regeln). Outlook classic blendet Regeln mit Kategorie-Aktion aus; dort nie mit
+  OK speichern.
+
+## Kalender
+
+Der Kalender des Optima-Kontos ist maßgeblich für alles Berufliche. Familien-
+und Freizeittermine (auch Messen oder Ausflüge mit der Familie) gehören in den
+Google-Kalender „Familie" — nicht zusätzlich in den Optima-Kalender.
+
+- **Titel von Seminarterminen:** `<Kürzel> <Kunde/Kurs> · <Thema>`, Kürzel
+  `GP` (Going Public), `BWV`, `GF` (Global Finanz). Beispiel:
+  `GP Fachwirt Finanzberatung · Vertriebsplanung II`.
+- **Ein Eintrag pro Seminartag** mit der echten Uhrzeit. Kein durchgehender
+  Block über mehrere Tage, sonst gelten die Abende dazwischen als belegt.
+- **Seminartage immer „Beschäftigt".** Die Konfliktprüfung im Dozenten-Cockpit
+  wertet „Frei" nicht als Konflikt.
+- **Kategorien:** `Dozentur` plus Auftraggeber (`Going Public Akademie`,
+  `BWV Rheinland`, `Global Finanz`).
+- **Ort:** `Online` oder die Adresse des Seminarorts. Bei Präsenz außerhalb von
+  Köln prüfen, ob eine Vorabendanreise nötig ist, und sie als
+  `Anreise <Titel des Seminars>` eintragen.
+- Eigene private Fixtermine (z. B. Kicken) dürfen ohne Kategorie im
+  Optima-Kalender stehen. Feiertage ganztägig und „Frei".
+- Termine anderer (z. B. Zurich-Einladungen) nicht löschen, sondern nur
+  Dubletten zu eigenen Einträgen nach Rückfrage entfernen.
