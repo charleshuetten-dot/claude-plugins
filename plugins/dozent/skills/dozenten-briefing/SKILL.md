@@ -50,11 +50,13 @@ Stelle, an der Themen gepflegt werden.
   tatsächlich eine Entwicklung gab.
 - **Nicht erreichbar** sind Instagram, geschlossene Gruppen und die meisten
   Newsletter. Wenn ein Thema erkennbar dort läuft, sag das offen, statt es zu
-  umgehen.
+  umgehen. Was ihm dort begegnet, legt er in die Sammeldatei
+  `Dozentur/Newsletter/Funde.md`; die Freitagsausgabe arbeitet sie ab (siehe
+  „Prüfliste").
 
 ## Aufbau jeder Ausgabe
 
-Ein zusammenhängender Text, etwa 600 bis 800 Wörter, in vier Zügen:
+Ein zusammenhängender Text, etwa 600 bis 800 Wörter (freitags mit Prüfliste bis 1.000), in vier Zügen:
 
 **1. Die Lage.** Was hat sich bewegt — als Erzählung, nicht als Aufzählung.
 Nicht „Behörde X veröffentlicht Y", sondern wohin die Entwicklung läuft und was
@@ -94,6 +96,28 @@ Namen verdient, lass den Zug weg, statt eine zu erfinden.
 gehört nicht ins nächste Briefing, sondern in eine Skill-Datei, ins
 Projektwissen oder ins Cockpit. Ohne diesen Halbsatz bleibt er im Ordner liegen
 und wird ein halbes Jahr später neu erfunden.
+
+**Freitags zusätzlich: „Prüfliste".** Höchstens drei Funde der Woche —
+Skills, Plugins, MCP-Server und Konnektoren, Apps oder Arbeitsweisen —, jeder mit
+einem Urteil: **übernehmen**, **testen** oder **verwerfen**. Je Fund drei bis
+vier Sätze: was es ist, welchen Vorgang in seinem Bestand es ersetzt, was es
+kostet, und der nächste Schritt (bei „übernehmen" und „testen" mit Link zur
+Quelle und dem, was er selbst tun muss). Gemessen wird an den Regeln unter
+„Werkzeuge" und „Konnektoren, Skills und Plugins" in `themen.md`.
+
+Zuerst wird `Dozentur/Newsletter/Funde.md` abgearbeitet, dann die eigene Suche.
+Jeder Eintrag dort bekommt in der Datei sein Urteil mit Datum, auch wenn er es
+nicht in die drei schafft (dann knapp: „verworfen — Grund"). So landet nichts
+zweimal auf dem Tisch. Steht der Microsoft-365-Connector nicht zur Verfügung,
+sag das in einem Halbsatz und prüfe nur aus der eigenen Suche.
+
+Ein Social-Media-Beitrag ist ein Hinweis, kein Beleg. Geprüft wird an der
+Herkunft: offizielles Verzeichnis, Repository mit datiertem Commit, Hersteller-
+seite. Bei Skills und Plugins wird die `SKILL.md` bzw. der Code vor dem Urteil
+gelesen; was Zugangsdaten verlangt, Daten nach außen schickt oder aus unklarer
+Quelle stammt, ist „verwerfen". Installiert wird hier nichts — das Urteil ist ein
+Vorschlag, die Entscheidung trifft er. Gibt es keinen Fund, der den Test
+besteht, sag das in einem Satz.
 
 **4. Belege.** Quellen mit Datum, gesammelt am Ende. Als Nachweis zum
 Nachschlagen, nicht als Hausaufgabe.
