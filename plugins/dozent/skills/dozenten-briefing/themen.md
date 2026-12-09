@@ -114,18 +114,30 @@ Schritten gezeigt — vom Ausgangsmaterial bis zum fertigen Ergebnis, mit seinem
 tatsächlichen Bestand. Aufwand und Ersparnis beziffern, statt „spart Zeit" zu
 behaupten.
 
-### Konnektoren und Skills
+### Konnektoren, Skills und Plugins
 
 Dieselbe Vorrangregel, nur schärfer: **Berichtet wird über seinen Bestand, nicht
 über das Verzeichnis.** Verbunden sind unter anderem Microsoft 365, Google Drive,
-Google Kalender, Gmail, Canva, Adobe, Gamma, Netlify, Supabase und PayPal; als
-Skills laufen `ablage`, `dozenten-briefing`, `dozenten-reiseplanung`,
-`seminar-recherche` und `fragenset-ablage`.
+Google Kalender, Gmail, Notion, GitHub, Netlify, Canva, Adobe, Gamma,
+ElevenLabs, Context7, Semrush und PayPal. Supabase läuft nur noch als lokaler
+MCP-Server in Claude Code, nur lesend und je Projektordner. Als Skills laufen
+unter anderem `ablage`, `dozenten-briefing`, `dozenten-reiseplanung`,
+`seminar-recherche`, `fragenset-ablage`, `projektgedaechtnis`, `posteingang`,
+`terminanfragen`, `cockpit-ui`, `podcast-34d-pruefung`, `podcast-34d-skript`,
+`frmd-bildoptimierung`, `git-hygiene` und `pdf-zu-markdown`. Eigene Plugins
+liegen im Marktplatz `charles-tools` (Repository `charleshuetten-dot/claude-plugins`).
 
 Eine Meldung kommt durch, wenn sie an einem dieser Einträge etwas ändert — neue
 Schreibrechte, neue Funktion, Wegfall, Preisänderung. Ein Neuzugang im
 Verzeichnis kommt nur durch, wenn er eine der Stapelkategorien besetzt **und**
 einen Vorgang ersetzt.
+
+**Woher Neuzugänge stammen dürfen:** Anthropics offizielles Verzeichnis und der
+offizielle Plugin-Marktplatz, Herstellerseiten und Repositories mit datiertem
+Commit. Funde aus Instagram, Foren und Newslettern kommen über
+`Dozentur/Newsletter/Funde.md` herein und werden an dieser Herkunft geprüft,
+bevor sie ein Urteil bekommen. Skills nur aus vertrauenswürdiger Quelle und erst
+nach Lesen der `SKILL.md` — Snyk hat in „ToxicSkills" schädliche Skills gefunden.
 
 **Keine Rangliste.** Ein „Top 3 der Woche" veröffentlicht Anthropic nicht; jede
 Auswahl in Ranglistenform wäre erfunden. Ebenso wenig zählen die kursierenden
