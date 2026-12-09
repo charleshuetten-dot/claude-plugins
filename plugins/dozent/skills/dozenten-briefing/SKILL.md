@@ -145,7 +145,10 @@ sondern ein Eintrag für die Sammeldatei `Dozentur/Newsletter/Funde.md`.
    oder Quelle, was versprochen wird. Instagram-Links sind ohne Anmeldung nicht
    lesbar — dann um ein Bildschirmfoto bitten, statt zu raten. Enthält ein Bild
    mehrere Werkzeuge (Listen wie „10 Plugins, die du brauchst"), wird jedes ein
-   eigener Eintrag.
+   eigener Eintrag. Ist kein Werkzeug erkennbar — etwa nur das Standbild eines
+   Videos oder eine Anzeige für einen Kurs —, wird nichts eingetragen und nicht
+   recherchiert. Ein Satz genügt: was zu sehen ist und dass ein Bild der
+   Beschreibung oder der Folie mit dem Namen gebraucht wird.
 2. Funde.md lesen, unter „## Offen" je Fund eine Zeile anhängen:
    `- <JJJJ-MM-TT> · <Name> · <Quelle/Account> · <Versprechen in einem Satz>`.
    Steht derselbe Name schon in der Datei, nicht doppelt eintragen, sondern das
