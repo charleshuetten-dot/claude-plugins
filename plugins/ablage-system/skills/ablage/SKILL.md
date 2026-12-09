@@ -261,25 +261,36 @@ sie nicht.
 ## Kalender
 
 Der Kalender des Optima-Kontos ist maßgeblich für alles Berufliche. Familien-
-und Freizeittermine (auch Messen oder Ausflüge mit der Familie) gehören in den
-Google-Kalender „Familie" — nicht zusätzlich in den Optima-Kalender.
+und Freizeittermine gehören in den Google-Kalender „Familie" — nicht zusätzlich
+in den Optima-Kalender. Das gilt auch für private Messen (ISM, INTERMOT,
+spoga+gafa): Sie stehen im Familienkalender und bleiben dort mehrtägig; stehen
+sie im Optima-Kalender, dort löschen (Regel vom 09.12.2026).
 
 - **Titel von Seminarterminen:** `<Kürzel> <Kunde/Kurs> · <Thema>`, Kürzel
   `GP` (Going Public), `BWV`, `GF` (Global Finanz). Beispiel:
   `GP Fachwirt Finanzberatung · Vertriebsplanung II`.
-- **Mehrtägige Termine immer als Einzeltage (Regel vom 09.12.2026):** ein
-  Eintrag pro Tag mit der echten Uhrzeit dieses Tages (Beginn und Ende). Nie ein
-  durchgehender Block über mehrere Tage und kein mehrtägiger Ganztagseintrag,
-  sonst gelten die Abende dazwischen als belegt. Das gilt für Seminare ebenso
-  wie für Prüfungen, Messen und alle anderen Termine über mehrere Tage.
-  Pausen stehen nur im Infofeld (Beschreibung), nicht als Lücke und nicht als
-  eigener Eintrag. Kennt man die Uhrzeit eines Tages nicht, nachfragen statt
-  raten. Ausgenommen sind Urlaub, Ferien und Feiertage als ganztägige
-  Markierung.
+- **Mehrtägige berufliche Termine immer als Einzeltage (Regel vom
+  09.12.2026):** ein Eintrag pro Tag mit der echten Uhrzeit dieses Tages
+  (Beginn und Ende). Nie ein durchgehender Block über mehrere Tage und kein
+  mehrtägiger Ganztagseintrag, sonst gelten die Abende dazwischen als belegt.
+  Das gilt für Seminare ebenso wie für Prüfungen und alle anderen beruflichen
+  Termine über mehrere Tage. Pausen stehen nur im Infofeld (Beschreibung),
+  nicht als Lücke und nicht als eigener Eintrag. Ausgenommen sind Urlaub, Ferien
+  und Feiertage als ganztägige Markierung.
+- **Uhrzeit und Ort der Einzeltage** kommen aus den Mails und, wenn vorhanden,
+  aus der Auftragsbestätigung (sie geht vor). Liegt noch keine
+  Auftragsbestätigung vor, gilt die Zeit aus der Mail; fehlt auch die, eine
+  vorläufige Zeit mit Vermerk „vorläufig, noch nicht bestätigt" im Infofeld
+  setzen und eine Aufgabe zur Bestätigung anlegen — nicht stillschweigend raten.
+- **Infofeld immer füllen:** Auftraggeber, Auftragsnummer, Honorar, relevanter
+  Schriftverkehr (Mail mit Datum und Absender), Pausen und Besonderheiten. Bei
+  Tag 2 und folgenden genügt der Verweis „Tag X von Y, Details im Termin vom
+  <Tag 1>" plus Zeit und Ort. Der erste Tag trägt die vollständigen Angaben.
 - **Seminartage immer „Beschäftigt".** Die Konfliktprüfung im Dozenten-Cockpit
   wertet „Frei" nicht als Konflikt.
 - **Kategorien:** `Dozentur` plus Auftraggeber (`Going Public Akademie`,
-  `BWV Rheinland`, `Global Finanz`).
+  `BWV Rheinland`, `Global Finanz`). Der Connector setzt sie nicht; neu
+  angelegte Einzeltage müssen von Hand kategorisiert werden (Outlook Web).
 - **Ort:** `Online` oder die Adresse des Seminarorts. Bei Präsenz außerhalb von
   Köln prüfen, ob eine Vorabendanreise nötig ist, und sie als
   `Anreise <Titel des Seminars>` eintragen.
