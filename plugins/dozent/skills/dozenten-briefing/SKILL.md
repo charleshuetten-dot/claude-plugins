@@ -1,6 +1,6 @@
 ---
 name: dozenten-briefing
-description: Briefing zu Markt, Regulierung, KI-Werkzeugen und Didaktik. Nutze ihn bei Briefing, Newsletter, Wochenrueckblick, Lageeinschaetzung, Zwischenfragen nach Neuem und bei der Pflege der Briefing-Quellen.
+description: Briefing zu Markt, Regulierung, KI-Werkzeugen und Didaktik. Nutze ihn bei Briefing, Newsletter, Wochenrueckblick, Lageeinschaetzung, Zwischenfragen nach Neuem, bei der Pflege der Briefing-Quellen und wenn Charles einen "Fund" schickt (Bild oder Link eines Tools, Skills, Plugins fuer die Pruefliste).
 ---
 
 # Briefing für Charles Hütten
@@ -134,6 +134,29 @@ Fristen, `quellen.md` als Ausgangspunkt.
 
 Ergibt die Antwort etwas, das in die nächste reguläre Ausgabe gehört, vermerke
 das in einem Satz am Ende.
+
+## Fund aufnehmen
+
+Schickt er ein Bild oder einen Link mit dem Wort „Fund" (oder „für die
+Prüfliste", „merk dir das Tool"), ist das **keine Ausgabe und keine Bewertung**,
+sondern ein Eintrag für die Sammeldatei `Dozentur/Newsletter/Funde.md`.
+
+1. Aus dem Bild oder Link lesen: Name des Werkzeugs, Skills oder Plugins, Account
+   oder Quelle, was versprochen wird. Instagram-Links sind ohne Anmeldung nicht
+   lesbar — dann um ein Bildschirmfoto bitten, statt zu raten. Enthält ein Bild
+   mehrere Werkzeuge (Listen wie „10 Plugins, die du brauchst"), wird jedes ein
+   eigener Eintrag.
+2. Funde.md lesen, unter „## Offen" je Fund eine Zeile anhängen:
+   `- <JJJJ-MM-TT> · <Name> · <Quelle/Account> · <Versprechen in einem Satz>`.
+   Steht derselbe Name schon in der Datei, nicht doppelt eintragen, sondern das
+   sagen.
+3. In einem Satz bestätigen, was eingetragen wurde. Kein Urteil, keine Recherche —
+   die kommt freitags in der Prüfliste. Fragt er ausdrücklich „taugt das?", ist es
+   eine Zwischenfrage: dann nach denselben Regeln wie die Prüfliste kurz
+   beurteilen und das Urteil gleich mit eintragen.
+
+Ohne Microsoft-365-Connector: die fertige Zeile im Chat ausgeben, damit er sie
+selbst einfügt, und sagen, dass die Ablage nicht ging.
 
 ## Quellenpflege
 
