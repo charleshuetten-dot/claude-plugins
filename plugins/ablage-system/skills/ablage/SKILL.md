@@ -267,8 +267,15 @@ Google-Kalender „Familie" — nicht zusätzlich in den Optima-Kalender.
 - **Titel von Seminarterminen:** `<Kürzel> <Kunde/Kurs> · <Thema>`, Kürzel
   `GP` (Going Public), `BWV`, `GF` (Global Finanz). Beispiel:
   `GP Fachwirt Finanzberatung · Vertriebsplanung II`.
-- **Ein Eintrag pro Seminartag** mit der echten Uhrzeit. Kein durchgehender
-  Block über mehrere Tage, sonst gelten die Abende dazwischen als belegt.
+- **Mehrtägige Termine immer als Einzeltage (Regel vom 09.12.2026):** ein
+  Eintrag pro Tag mit der echten Uhrzeit dieses Tages (Beginn und Ende). Nie ein
+  durchgehender Block über mehrere Tage und kein mehrtägiger Ganztagseintrag,
+  sonst gelten die Abende dazwischen als belegt. Das gilt für Seminare ebenso
+  wie für Prüfungen, Messen und alle anderen Termine über mehrere Tage.
+  Pausen stehen nur im Infofeld (Beschreibung), nicht als Lücke und nicht als
+  eigener Eintrag. Kennt man die Uhrzeit eines Tages nicht, nachfragen statt
+  raten. Ausgenommen sind Urlaub, Ferien und Feiertage als ganztägige
+  Markierung.
 - **Seminartage immer „Beschäftigt".** Die Konfliktprüfung im Dozenten-Cockpit
   wertet „Frei" nicht als Konflikt.
 - **Kategorien:** `Dozentur` plus Auftraggeber (`Going Public Akademie`,
