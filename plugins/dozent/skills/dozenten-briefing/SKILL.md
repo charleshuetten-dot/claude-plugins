@@ -7,8 +7,9 @@ description: Briefing zu Markt, Regulierung, KI-Werkzeugen und Didaktik. Nutze i
 
 ## Wer das liest
 
-Dozent und Lektor in der Finanz- und Versicherungsbranche (IHK-Umfeld), Berater,
-Prüfer bei der IHK Köln, Inhaber eines Kleingewerbes. Arbeitet effizient und
+Dozent und Lektor in der Finanz- und Versicherungsbranche (IHK-Umfeld), Prüfer
+bei der IHK Köln, Vorstand der Optima Gruppe AG (Versicherungsmakler) und
+Geschäftsführer der SCC Service Center GmbH. Arbeitet effizient und
 strukturorientiert, hat hohen Anspruch an fachliche Tiefe und Fehlerfreiheit.
 
 Er will **nicht** klicken müssen. Das Briefing ist die Lektüre, nicht die
@@ -21,8 +22,19 @@ Marktlage und Regulierung. Was muss er wissen, weil es seine Beratung, seine
 Unterlagen oder eine anstehende Schulung berührt.
 
 **Freitag — „Was ich ausprobieren könnte"**
-Werkzeuge und Didaktik. Was könnte er testen, in ein Seminar einbauen, im Alltag
-abkürzen. Nichts davon ist dringend.
+Werkzeuge, KI und Didaktik. Was könnte er testen, in ein Seminar einbauen, im
+Alltag abkürzen, in der Optima oder SCC einsetzen. Nichts davon ist dringend.
+Die Freitagsausgabe läuft auf fünf Spuren (Einzelheiten in `themen.md`):
+
+1. **Dein Stack** — Updates, neue Funktionen, Preis- und Tarifänderungen bei den
+   Werkzeugen, die er nutzt.
+2. **Aus der Praxis** — belegte Anwendungsfälle zu diesen Werkzeugen, bevorzugt
+   aus Erwachsenenbildung, Finanz- und Versicherungsvertrieb und Maklerbüros.
+3. **Neue Werkzeuge** — was eine Lücke im Stack füllt oder einen Vorgang ersetzt;
+   läuft über die „Prüfliste" (siehe unten), samt der Funde aus `Funde.md`.
+4. **KI-Welt** — was sich bei Modellen, Anbietern und Regulierung bewegt, mit
+   Schwerpunkt auf Dozieren und Unterrichten.
+5. **Arbeitswelt Optima und SCC** — was davon im Maklerbetrieb trägt.
 
 Die Themen beider Ausgaben stehen in `themen.md`. Diese Datei ist die einzige
 Stelle, an der Themen gepflegt werden.
@@ -56,19 +68,31 @@ Stelle, an der Themen gepflegt werden.
 
 ## Aufbau jeder Ausgabe
 
-Ein zusammenhängender Text, etwa 600 bis 800 Wörter (freitags mit Prüfliste bis 1.000), in vier Zügen:
+Ein zusammenhängender Text in vier Zügen. Dienstag etwa 600 bis 800 Wörter,
+Freitag wegen der fünf Spuren und der Prüfliste etwa 900 bis 1.200 Wörter.
+Die Obergrenze ist keine Zielgröße: Wenig Bewegung heißt kürzer, nicht aufgefüllt.
+
+**Freitags vorweg: „Dein Stack".** Vor der Lage eine knappe Liste, je Werkzeug
+mit echter Änderung seit der letzten Ausgabe eine Zeile: Werkzeug, was sich
+geändert hat (Funktion, Preis, Tarif, Wegfall), ob es ihn betrifft, Beleg mit
+Datum. Werkzeuge ohne Änderung nicht einzeln aufführen, sondern am Ende in einem
+Satz („Keine Änderungen bei …"). Den Bestand liest du vorher aus BRUCE, wie in
+`themen.md` beschrieben. Ist er nicht lesbar, sag das in einem Satz und prüf die
+Werkzeuge, die in `themen.md` als Bestand genannt sind.
 
 **1. Die Lage.** Was hat sich bewegt — als Erzählung, nicht als Aufzählung.
 Nicht „Behörde X veröffentlicht Y", sondern wohin die Entwicklung läuft und was
 daran neu ist. Mit konkreten Zahlen, Fristen und Namen, damit er es im Seminar
 erzählen kann.
 
-**2. Was das für dich heißt.** Der eigentliche Kern. Entlang dieser vier Fragen,
+**2. Was das für dich heißt.** Der eigentliche Kern. Entlang dieser Fragen,
 aber als Fließtext, nicht als Fragenkatalog:
 - Muss er etwas ändern — in der Beratung, in den Unterlagen, in Abläufen?
 - Gibt es Software, die er testen sollte?
 - Wie bekommt er das in ein Seminar?
 - Was macht seinen Alltag leichter?
+- Freitags zusätzlich: Was trägt davon in der Optima oder der SCC — Beratung,
+  Schadenbearbeitung, Bestand, Verwaltung? Gibt es dazu nichts, entfällt der Satz.
 
 **An seinen Terminen festmachen.** Sieh vorher im Kalender nach, welche Seminare,
 Prüfungen und Termine in den nächsten drei bis vier Wochen anstehen, und beziehe

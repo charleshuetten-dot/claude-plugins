@@ -122,6 +122,31 @@ erwünscht — Regulierung von KI im Vertrieb gehört in beide.
   Tool-Empfehlungen von dort gehen erst ins Briefing, wenn eine unabhängige
   Quelle sie bestätigt.
 
+### Herstellerquellen für die Stack-Spur
+- **Zugang:** je Werkzeug aus der BRUCE-Liste die offizielle Changelog-, Release-
+  Notes- oder Neuigkeitenseite, das Hilfecenter und die Preisseite des
+  Herstellers. Bei Open-Source-Werkzeugen (z. B. Dify) die Releases im
+  GitHub-Repository mit Datum. Für Microsoft 365 Copilot die Microsoft-365-Roadmap
+  und die „What's new"-Seiten von Microsoft; für Claude die Release Notes in der
+  Anthropic-Dokumentation.
+- **Lesart:** Belegebene für „Dein Stack". Was sich geändert hat, steht hier mit
+  Datum. Eine Meldung in der Fachpresse ist nur der Hinweis, dort nachzusehen.
+- **Interessenlage:** Herstellerquelle. Funktions- und Preisangaben sind
+  belastbar, Nutzenversprechen sind Marketing.
+- **Kein festes Register je Werkzeug.** Die Seiten werden je Lauf aus der
+  BRUCE-Liste abgeleitet, damit neue und gekündigte Werkzeuge automatisch
+  mitwandern.
+
+### Praxisquellen
+- **Zugang:** frei erreichbare Fachbeiträge und Fallberichte, z. B. KI-Campus,
+  Hochschulforum Digitalisierung, wb-web, die Versicherungsfachpresse aus dem
+  Fachstrang (AssCompact, VersicherungsJournal, procontra) sowie Blog und
+  Neuigkeiten von Blau Direkt.
+- **Lesart:** Für die Praxis-Spur und die Spur Optima/SCC. Ein Fall braucht
+  Organisation oder Person, Datum und nachvollziehbaren Ablauf.
+- **Interessenlage:** gemischt. Bei Blau Direkt und bei Herstellerfallstudien
+  ist es Anbieterseite — als solche kennzeichnen.
+
 ---
 
 ## Reserve
@@ -316,3 +341,9 @@ davon erfüllt:
   Freitagszug, keine Nachrichtenquellen — sie treten deshalb nicht in die
   Rotation ein und verdrängen nichts. Aufgenommen wurden sie, weil ohne datierte
   Herstellerquelle nur Drittlisten bleiben, die als Beleg ausscheiden.
+- **10.12.2026, außer der Reihe:** Freitagsausgabe auf fünf Spuren erweitert
+  (Stack, Praxis, neue Werkzeuge, KI-Welt mit Schwerpunkt Lehre, Optima/SCC).
+  Dafür „Herstellerquellen für die Stack-Spur" und „Praxisquellen" aufgenommen.
+  Beide treten nicht in die Rotation ein: Die Herstellerquellen sind Belegebene
+  und werden je Lauf aus der BRUCE-Liste abgeleitet, die Praxisquellen bündeln
+  überwiegend Quellen, die schon im Register oder in der Reserve stehen.

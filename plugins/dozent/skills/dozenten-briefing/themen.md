@@ -15,9 +15,9 @@ Eine Ausschlussliste allein würde hier nichts einfangen.
 
 Vor jeder Aufnahme eines Punktes ins Briefing:
 
-**Berührt es eines seiner Seminare, eine seiner Prüfungen oder seinen eigenen
-Betrieb — und zwar so, dass er nächste Woche anders handeln oder anders
-unterrichten würde?**
+**Berührt es eines seiner Seminare, eine seiner Prüfungen, seinen Werkzeugbestand
+oder seine Betriebe (Optima, SCC) — und zwar so, dass er nächste Woche anders
+handeln oder anders unterrichten würde?**
 
 Zweimal Nein heißt: raus. Auch wenn die Meldung interessant ist. Interessant ist
 keine Kategorie.
@@ -89,11 +89,58 @@ nichts, wird das gesagt — nicht mit Ersatzmeldungen aufgefüllt.
 
 ## Werkzeuge — Vorrangregel für den Freitag
 
-**Der Tool-Stack im Dozenten-Cockpit ist die maßgebliche Liste**, samt Beiträgen
-und Abos. Sie geht jeder anderen Quelle vor: Was ein Newsletter, ein Anbieter oder
-eine Fachquelle empfiehlt, wird gegen diesen Bestand geprüft — nicht umgekehrt.
-Hier steht bewusst keine Kopie der Liste, weil sie sonst veraltet; beim
-Quartals-Quellencheck wird gegen das Cockpit abgeglichen.
+**Die Tool-Liste in BRUCE ist die maßgebliche Liste**, samt Beiträgen, Abos und
+Laufzeiten. Sie geht jeder anderen Quelle vor: Was ein Newsletter, ein Anbieter
+oder eine Fachquelle empfiehlt, wird gegen diesen Bestand geprüft — nicht
+umgekehrt. Hier steht bewusst keine Kopie der Liste, weil sie sonst veraltet.
+
+**So liest du den Bestand:** über den Cloudflare-Connector, nur lesend, mit
+`d1_database_query` auf die Datenbank `cockpit`
+(database_id `a597235e-c1bc-487e-aa0d-4336094ea430`):
+
+```sql
+SELECT name, kategorie, tarif, intervall, ablauf, notiz FROM tool WHERE genutzt = 1 ORDER BY name
+```
+
+Nur diese eine Abfrage, nie schreiben. Ist der Connector nicht da oder die
+Abfrage schlägt fehl, prüf ersatzweise die Werkzeuge aus dem Abschnitt
+„Konnektoren, Skills und Plugins" und sag im Briefing, dass der Bestand nicht
+lesbar war.
+
+### Die Stack-Spur (jeden Freitag)
+
+Für jedes genutzte Werkzeug aus BRUCE prüfen, was sich seit der letzten Ausgabe
+geändert hat — an der Herstellerquelle (Changelog, Release Notes, Hilfecenter,
+Preisseite), nicht an Berichten darüber:
+
+- **Neue Funktionen und Modelle**, die einen seiner Vorgänge verändern
+- **Preis- und Tarifänderungen**, besonders bei Bildungstarifen (Notion, Replit,
+  Descript, Wispr Flow) und bei Jahresabos mit nahem Verlängerungsdatum
+  (Spalte `ablauf` — liegt es in den nächsten 60 Tagen, gehört der Hinweis in die
+  Stack-Liste)
+- **Wegfall, Abkündigung, Sicherheits- oder Datenschutzthemen**
+- **Neue oder geänderte Konnektoren**, die zwei seiner Werkzeuge verbinden
+
+Tools mit Häkchen bei `connector` oder `skill` haben Vorrang, weil dort jede
+Änderung unmittelbar seine Abläufe berührt.
+
+### Die Praxis-Spur
+
+Belegte Anwendungsfälle zu seinen Werkzeugen: wer setzt das wie ein, mit welchem
+Ergebnis. Bevorzugt aus Erwachsenenbildung und Hochschule, aus dem Finanz- und
+Versicherungsvertrieb und aus kleinen Maklerbüros. Ein Fall zählt nur mit
+benannter Organisation oder Person, Datum und nachvollziehbarem Ablauf.
+Herstellerfallstudien sind erlaubt, aber als solche zu kennzeichnen. „10 Wege,
+wie du …"-Listen sind kein Praxisfall.
+
+### Die KI-Spur — Schwerpunkt Lehre
+
+Was sich in der KI-Welt bewegt, gefiltert auf zwei Fragen: Was ändert sich daran,
+wie er unterrichtet und prüft? Und was müssen seine Teilnehmenden darüber wissen?
+Dazu gehören neue Modelle und Funktionen der großen Anbieter, KI-Verordnung und
+Aufsichtspraxis, Studien zu Lernen mit KI, Prüfungsformen im Zeitalter von KI,
+KI-Kompetenz in Lehrplänen. Reine Benchmark-Meldungen und Finanzierungsrunden
+fliegen raus.
 
 Die Kategorien des Stapels: KI & Assistenz · Unterlagen & Design · Seminar &
 Interaktion · Video & Audio · Microsoft & Office · Buchhaltung & Steuern · Web &
@@ -105,7 +152,7 @@ Ein Werkzeug kommt nur ins Briefing, wenn es:
 - **einen Vorgang ersetzt, statt einen hinzuzufügen.** Die Leitfrage ist nicht
   „ist das neu", sondern „was fliegt dafür raus". Ab einem gewissen Punkt kostet
   zusätzliche Software netto Zeit, auch wenn jedes einzelne Stück gut ist;
-- **sich gegen ein bestehendes Abo rechnet.** Das Cockpit führt die Beiträge mit,
+- **sich gegen ein bestehendes Abo rechnet.** BRUCE führt die Beiträge mit,
   also gehören die Kosten in den Vorschlag. Ein weiteres Abo ohne genannten Preis
   ist kein Vorschlag, sondern Werbung.
 
@@ -119,7 +166,8 @@ behaupten.
 Dieselbe Vorrangregel, nur schärfer: **Berichtet wird über seinen Bestand, nicht
 über das Verzeichnis.** Verbunden sind unter anderem Microsoft 365, Google Drive,
 Google Kalender, Gmail, Notion, GitHub, Netlify, Canva, Adobe, Gamma,
-ElevenLabs, Context7, Semrush und PayPal. Supabase läuft nur noch als lokaler
+ElevenLabs, Wispr Flow, Context7, Semrush, PayPal, Cloudflare und BRUCE (eigener
+Connector, Stand 10.12.2026). Supabase läuft nur noch als lokaler
 MCP-Server in Claude Code, nur lesend und je Projektordner. Als Skills laufen
 unter anderem `ablage`, `dozenten-briefing`, `dozenten-reiseplanung`,
 `seminar-recherche`, `fragenset-ablage`, `projektgedaechtnis`, `posteingang`,
@@ -168,18 +216,49 @@ Von ihm bestätigt. Fliegt raus, ohne Rückfrage:
   den Vorschlag, aber ein Nachlass allein macht kein Werkzeug tauglich. Deal-
   und Angebotsseiten sind provisionsfinanziert und damit kein Beleg.
 
-Ebenfalls draußen: **SCC Service Center GmbH und Optima**. Seine eigenen Betriebe
-bringen keine eigene Themenspur ins Briefing — bei SCC schon deshalb nicht, weil
-der Bestand zum Jahreswechsel abgegeben wird. Was sie berührt, kommt ohnehin über
-die Seminarthemen mit.
+## 6. Arbeitswelt Optima und SCC — Freitagsspur
+
+Seit 10.12.2026 auf seinen Wunsch eine eigene Spur (hebt den früheren Ausschluss
+auf). Die **Optima Gruppe AG** ist ein kleines Maklerunternehmen: wenige
+Mitarbeitende, Kundenberatung und Schadenbearbeitung, ein Teil Gewerbekunden,
+Baufinanzierung über den Geschäftspartner. Systeme: Blau Direkt mit dem MVP
+AMEISE als Plattform und Kundenverwaltung, DATEV, Microsoft 365. Offene Lücke:
+keine Kennzahlenauswertung. Dazu Gremienarbeit einer AG (Aufsichtsrat,
+Hauptversammlung).
+
+Durch kommt, was dort einen Vorgang ersetzt oder verbessert:
+
+- KI in Beratungsdokumentation, Schadenmeldung und -bearbeitung,
+  Kundenkommunikation, Bestandsauswertung
+- Neuerungen bei Blau Direkt und AMEISE (Schnittstellen, KI-Funktionen, Preise)
+- KI-Verordnung, Datenschutz und Aufsichtserwartungen beim KI-Einsatz im
+  Vermittlerbetrieb — die Pflichten des Betriebs, nicht die Theorie
+- Kennzahlen und Dashboards für kleine Maklerbetriebe
+
+Die **SCC Service Center GmbH** gibt ihren Kundenbestand zum Jahreswechsel ab.
+Für sie zählt nur, was die verbleibende Abrechnung und das Seminargeschäft
+berührt. Keine Werkzeugvorschläge, die sich nur über den SCC-Bestand rechnen.
+
+**Keine Kundendaten, keine Namen von Kunden** — auch nicht als Beispiel.
 
 ---
 
 ## Rangfolge bei Platzmangel
 
-Passt nicht alles in 600 bis 800 Wörter, wird in dieser Reihenfolge entschieden:
+**Dienstag** — passt nicht alles in 600 bis 800 Wörter, wird in dieser
+Reihenfolge entschieden:
 
 1. Prüfungen, Sachkunde, Fortbildungsordnungen (Abschnitt 2)
 2. Verbindliche Rechtsänderungen mit Datum, die ein Seminar berühren
 3. Dauerthemen mit echter Bewegung
 4. Alles Übrige
+
+**Freitag** — passt nicht alles in 900 bis 1.200 Wörter:
+
+1. Änderungen an seinem Stack, die einen laufenden Vorgang brechen oder Geld
+   kosten (Wegfall, Preiserhöhung, nahe Verlängerung)
+2. KI-Meldungen mit Wirkung auf Prüfung oder Unterricht
+3. Belegte Praxisfälle zu seinen Werkzeugen
+4. Was in der Optima trägt
+5. Neue Funktionen in seinem Stack ohne Handlungsdruck
+6. Neue Werkzeuge
