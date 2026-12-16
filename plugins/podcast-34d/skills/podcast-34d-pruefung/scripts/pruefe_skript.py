@@ -25,7 +25,7 @@ OUTRO_ANFANG = "Das war Sachkunde im Ohr. Was bei mir hängen bleibt:"
 MAX_OUTRO_WOERTER = 30
 
 # Kundenstimme in Fallfolgen (Entscheidung 16. Dezember 2026): dritte Kennung
-# KUNDE, nur wenn die Besetzungszeile eine Kundin nennt. Jeder KUNDE-Block
+# KUNDE, nur wenn die Besetzungszeile eine Kundenstimme nennt. Jeder KUNDE-Block
 # beginnt mit dem Akzent-Tag der Stimme; dieser Tag zaehlt nicht gegen das
 # Budget. Dialektwoerter im Kundentext sind gewollt.
 MAX_KUNDE_WOERTER = 60
@@ -33,6 +33,8 @@ KUNDENSTIMMEN = {
     "madeleine": "saxon",
     "bettina": "bavarian",
     "maresi": "viennese",
+    "markus": "berlin",
+    "zerk": "franconian",
 }
 AKZENT_RE = re.compile(r"^\[\s*strong\s+(\w+)\s+accent\s*\]", re.I)
 SPRECHER = "HOST|GAST|KUNDE"
@@ -216,7 +218,7 @@ def pruefe(pfad):
         + [t for t in tags if AKZENT_RE.match("[" + t + "]")][akzent_tags:]
     kennzahlen.append(f"Audio-Tags: {len(tags)} " +
                       (f"({', '.join(tags)})" if tags else "") +
-                      (f" — dazu {akzent_tags} Akzent-Tag(s) der Kundin, ausserhalb "
+                      (f" — dazu {akzent_tags} Akzent-Tag(s) der Kundenstimme, ausserhalb "
                        "des Budgets" if akzent_tags else ""))
     if len(tags) > MAX_TAGS:
         fehler.append(f"{len(tags)} Audio-Tags — erlaubt sind höchstens {MAX_TAGS}")
@@ -310,10 +312,10 @@ def pruefe(pfad):
     kunde_bloecke = [(inh, z) for sp, inh, z in bl if sp == "KUNDE"]
     if kunde_bloecke and kundin is None:
         fehler.append(f"Zeile {kunde_bloecke[0][1]}: KUNDE-Block, aber die Besetzungszeile "
-                      "nennt keine Kundin (Muster: · KUNDE Bettina als Frau Haas) — das "
+                      "nennt keine Kundenstimme (Muster: · KUNDE Bettina als Frau Haas) — das "
                       "Vertonungsskript findet keine Stimme")
     if kundin and not kunde_bloecke:
-        hinweise.append("Besetzung nennt eine Kundin, aber kein KUNDE-Block spricht")
+        hinweise.append("Besetzung nennt eine Kundenstimme, aber kein KUNDE-Block spricht")
     if kunde_bloecke and kundin in KUNDENSTIMMEN:
         soll = KUNDENSTIMMEN[kundin]
         for inh, z in kunde_bloecke:
@@ -341,7 +343,7 @@ def pruefe(pfad):
         elif sprecher == "KUNDE":
             if laenge > MAX_KUNDE_WOERTER:
                 hinweise.append(f"Zeile {zeile}: KUNDE-Block mit {laenge} Wörtern — "
-                                f"über {MAX_KUNDE_WOERTER} erklärt die Kundin statt zu fragen")
+                                f"über {MAX_KUNDE_WOERTER} erklärt der Kunde statt zu fragen")
         else:
             if laenge > MAX_GAST_WOERTER:
                 hinweise.append(f"Zeile {zeile}: GAST-Block mit {laenge} Wörtern — "
@@ -383,7 +385,7 @@ def pruefe(pfad):
     for eintrag in schachtel:
         hinweise.append(f"Schachtelsatz — {eintrag}")
 
-    # --- Siezen (die Kundin siezt den Vermittler — das ist gewollt) ---
+    # --- Siezen (der Kunde siezt den Vermittler — das ist gewollt) ---
     kunde_zeilen = set()
     for sp, inh, z in bl:
         if sp == "KUNDE":
