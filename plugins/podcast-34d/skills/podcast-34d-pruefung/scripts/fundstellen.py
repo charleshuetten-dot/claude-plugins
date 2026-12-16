@@ -123,7 +123,7 @@ def hole_skript(text):
 
 def saetze(text):
     text = TAG_RE.sub(" ", text)
-    text = re.sub(r"^\s*(HOST|GAST)\s*:\s*", "", text, flags=re.M)
+    text = re.sub(r"^\s*(HOST|GAST|KUNDE)\s*:\s*", "", text, flags=re.M)
     roh = re.split(r"(?<=[.!?…])\s+", text.replace("\n", " "))
     return [re.sub(r"\s+", " ", s).strip() for s in roh if len(s.split()) > 2]
 

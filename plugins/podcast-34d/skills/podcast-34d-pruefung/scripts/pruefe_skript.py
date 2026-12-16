@@ -24,6 +24,19 @@ MAX_SATZWOERTER = 25
 OUTRO_ANFANG = "Das war Sachkunde im Ohr. Was bei mir hängen bleibt:"
 MAX_OUTRO_WOERTER = 30
 
+# Kundenstimme in Fallfolgen (Entscheidung 16. Dezember 2026): dritte Kennung
+# KUNDE, nur wenn die Besetzungszeile eine Kundin nennt. Jeder KUNDE-Block
+# beginnt mit dem Akzent-Tag der Stimme; dieser Tag zaehlt nicht gegen das
+# Budget. Dialektwoerter im Kundentext sind gewollt.
+MAX_KUNDE_WOERTER = 60
+KUNDENSTIMMEN = {
+    "madeleine": "saxon",
+    "bettina": "bavarian",
+    "maresi": "viennese",
+}
+AKZENT_RE = re.compile(r"^\[\s*strong\s+(\w+)\s+accent\s*\]", re.I)
+SPRECHER = "HOST|GAST|KUNDE"
+
 # Abkuerzungen, die gesprochen falsch betont werden.
 ABKUERZUNGEN = [
     (r"§", "Paragrafenzeichen"),
@@ -103,7 +116,7 @@ def hole_skript(text):
 
 
 def ohne_kennung(text):
-    return re.sub(r"^\s*(HOST|GAST)\s*:\s*", "", text, flags=re.M)
+    return re.sub(r"^\s*(" + SPRECHER + r")\s*:\s*", "", text, flags=re.M)
 
 
 def bloecke(skript):
@@ -113,7 +126,7 @@ def bloecke(skript):
     puffer = []
     start = 0
     for i, zeile in enumerate(skript.split("\n"), 1):
-        m = re.match(r"^\s*(HOST|GAST)\s*:\s*(.*)$", zeile)
+        m = re.match(r"^\s*(" + SPRECHER + r")\s*:\s*(.*)$", zeile)
         if m:
             if aktuell:
                 ergebnis.append((aktuell, "\n".join(puffer).strip(), start))
@@ -152,6 +165,16 @@ def pruefe(pfad):
     if not re.search(r"^##\s*Pr(ü|ue)fhinweise\s*$", text, re.M):
         fehler.append("Abschnitt 'Prüfhinweise' fehlt")
 
+    kundin = None
+    besetzung = re.search(r"^\*\*Besetzung:\*\*(.*)$", text, re.M)
+    if besetzung:
+        km = re.search(r"KUNDE\s+(\w+)", besetzung.group(1))
+        if km:
+            kundin = km.group(1).lower()
+            if kundin not in KUNDENSTIMMEN:
+                fehler.append(f"Besetzung nennt KUNDE {km.group(1)} — keine Stimme aus "
+                              f"dem Kundenpool ({', '.join(k.title() for k in KUNDENSTIMMEN)})")
+
     geschnitten = hole_skript(text)
     if geschnitten is None:
         fehler.append("Abschnitt '## Skript' nicht gefunden — Prüfung abgebrochen")
@@ -161,7 +184,7 @@ def pruefe(pfad):
     bl = bloecke(skript)
     bl = [(a, b, c + versatz) for a, b, c in bl]
     if not bl:
-        fehler.append("Keine HOST-/GAST-Blöcke gefunden — Prüfung abgebrochen")
+        fehler.append("Keine HOST-/GAST-/KUNDE-Blöcke gefunden — Prüfung abgebrochen")
         return fehler, hinweise, kennzahlen
 
     rein = ohne_kennung(sprechtext(skript))
@@ -171,7 +194,9 @@ def pruefe(pfad):
     kennzahlen.append(f"Geschätzte Laufzeit: {minuten:.1f} Minuten")
     kennzahlen.append(f"Blöcke: {len(bl)} "
                       f"({sum(1 for s, _, _ in bl if s == 'HOST')} HOST / "
-                      f"{sum(1 for s, _, _ in bl if s == 'GAST')} GAST)")
+                      f"{sum(1 for s, _, _ in bl if s == 'GAST')} GAST" +
+                      (f" / {sum(1 for s, _, _ in bl if s == 'KUNDE')} KUNDE"
+                       if any(s == 'KUNDE' for s, _, _ in bl) else "") + ")")
 
     if minuten < GRENZE_MIN or minuten > GRENZE_MAX:
         fehler.append(f"Laufzeit {minuten:.1f} min liegt ausserhalb von "
@@ -181,9 +206,18 @@ def pruefe(pfad):
                         f"Zielkorridors {ZIEL_MIN:.0f} bis {ZIEL_MAX:.0f} Minuten")
 
     # --- Audio-Tags ---
+    akzent_tags = 0
+    for sprecher, inhalt, _ in bl:
+        if sprecher == "KUNDE" and AKZENT_RE.match(inhalt.strip()):
+            akzent_tags += 1
     tags = TAG_RE.findall(skript)
+    alle_tags = len(tags)
+    tags = [t for t in tags if not AKZENT_RE.match("[" + t + "]")] \
+        + [t for t in tags if AKZENT_RE.match("[" + t + "]")][akzent_tags:]
     kennzahlen.append(f"Audio-Tags: {len(tags)} " +
-                      (f"({', '.join(tags)})" if tags else ""))
+                      (f"({', '.join(tags)})" if tags else "") +
+                      (f" — dazu {akzent_tags} Akzent-Tag(s) der Kundin, ausserhalb "
+                       "des Budgets" if akzent_tags else ""))
     if len(tags) > MAX_TAGS:
         fehler.append(f"{len(tags)} Audio-Tags — erlaubt sind höchstens {MAX_TAGS}")
 
@@ -272,6 +306,29 @@ def pruefe(pfad):
         hinweise.append("Kein Outro — seit dem 2. Dezember 2026 endet jede Folge mit "
                         "Noras Schlusssatz (Kopfzeile **Outro:** und letzter HOST-Block)")
 
+    # --- Kundenstimme ---
+    kunde_bloecke = [(inh, z) for sp, inh, z in bl if sp == "KUNDE"]
+    if kunde_bloecke and kundin is None:
+        fehler.append(f"Zeile {kunde_bloecke[0][1]}: KUNDE-Block, aber die Besetzungszeile "
+                      "nennt keine Kundin (Muster: · KUNDE Bettina als Frau Haas) — das "
+                      "Vertonungsskript findet keine Stimme")
+    if kundin and not kunde_bloecke:
+        hinweise.append("Besetzung nennt eine Kundin, aber kein KUNDE-Block spricht")
+    if kunde_bloecke and kundin in KUNDENSTIMMEN:
+        soll = KUNDENSTIMMEN[kundin]
+        for inh, z in kunde_bloecke:
+            am = AKZENT_RE.match(inh.strip())
+            if not am:
+                fehler.append(f"Zeile {z}: KUNDE-Block beginnt nicht mit dem Akzent-Tag "
+                              f"[strong {soll.title()} accent] — ohne ihn kommt der "
+                              "Dialekt nicht durch")
+            elif am.group(1).lower() != soll:
+                fehler.append(f"Zeile {z}: Akzent-Tag '{am.group(0)}' passt nicht zur "
+                              f"Stimme {kundin.title()} (fest: {soll.title()})")
+        hinweise.append(f"{len(kunde_bloecke)} KUNDE-Blöcke — von Hand prüfen: Fachbegriffe, "
+                        "Beträge und Prüfungsstoff hochdeutsch geschrieben, Dialekt nur in "
+                        "Füllwörtern und Endungen, keine Karikatur")
+
     # --- Bloecke ---
     for index, (sprecher, inhalt, zeile) in enumerate(bl):
         rein_block = sprechtext(inhalt).strip().rstrip('"\u201c\u201d\'')
@@ -281,6 +338,10 @@ def pruefe(pfad):
                 pass  # das Outro endet auf der Pointe, nicht auf einer Frage
             elif not rein_block.endswith("?") and not rein_block.endswith("-"):
                 fehler.append(f"Zeile {zeile}: HOST-Block endet nicht mit einer Frage")
+        elif sprecher == "KUNDE":
+            if laenge > MAX_KUNDE_WOERTER:
+                hinweise.append(f"Zeile {zeile}: KUNDE-Block mit {laenge} Wörtern — "
+                                f"über {MAX_KUNDE_WOERTER} erklärt die Kundin statt zu fragen")
         else:
             if laenge > MAX_GAST_WOERTER:
                 hinweise.append(f"Zeile {zeile}: GAST-Block mit {laenge} Wörtern — "
@@ -322,8 +383,14 @@ def pruefe(pfad):
     for eintrag in schachtel:
         hinweise.append(f"Schachtelsatz — {eintrag}")
 
-    # --- Siezen ---
+    # --- Siezen (die Kundin siezt den Vermittler — das ist gewollt) ---
+    kunde_zeilen = set()
+    for sp, inh, z in bl:
+        if sp == "KUNDE":
+            kunde_zeilen.update(range(z, z + inh.count("\n") + 1))
     for nr, zeile in enumerate(skript.split("\n"), 1 + versatz):
+        if nr in kunde_zeilen:
+            continue
         s = sprechtext(zeile)
         if re.search(r"\bIhnen\b|\bIhre[rsmn]?\b|(?<![.!?…]\s)(?<!^)\bSie\b", s):
             hinweise.append(f"Zeile {nr}: mögliche Sie-Anrede — im Podcast wird geduzt")
