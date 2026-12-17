@@ -33,6 +33,7 @@ nichts, nur damit die Liste leer wird. Rückgabewert 1, solange Fehler offen sin
 | Abkürzungen und Symbole | Paragrafenzeichen, Prozent, Euro, Gesetzeskürzel |
 | HOST-Block ohne Fragezeichen | Die steigende Betonung trägt den Sprecherwechsel — Ausnahmen: der Block bricht als Unterbrechung mit Bindestrich ab, oder er ist das Outro |
 | Outro fehlerhaft | Kopfzeile **Outro:** ohne passenden Block oder umgekehrt, Outro nicht letzter Block, nicht HOST, nicht mit dem festen Anfang „Das war Sachkunde im Ohr. Was bei mir hängen bleibt:“, oder ohne Schlusssatz danach — das Vertonungsskript trennt den dritten Teil sonst nicht ab |
+| KUNDE-Block ohne Kundenstimme in der Besetzungszeile, Stimme nicht aus dem Kundenpool, KUNDE-Block ohne Akzent-Tag am Anfang oder mit dem Akzent einer anderen Stimme | Das Vertonungsskript wählt die Stimme über die Besetzungszeile; ohne den passenden Akzent-Tag kommt der Dialekt nicht durch (Hörprobe 16. Dezember 2026) |
 | Mehr als zwei Unterbrechungen | Darüber wird der Dialog unruhig |
 | Füllfloskeln | Der hörbare KI-Klang |
 | Pauschale Verortung | „Das steht im Gesetz" ohne konkreten Paragrafen |
@@ -45,6 +46,17 @@ Laufzeit ausserhalb des Zielkorridors, lange Sätze, Schachtelsätze,
 GAST-Blöcke über zweihundert Wörtern, doppelte Sprecher, Sie-Verdacht,
 Lautschrift, weder Gesetz noch Rechtsprechung genannt, mehr als drei
 Paragrafennummern im Sprechtext, Kausalität ohne Verweis auf die Rechtsprechung.
+
+Seit dem 16. Dezember 2026 kann in Fallfolgen ein Kunde oder eine Kundin als
+dritte Stimme sprechen (Kennung KUNDE, Besetzungszeile `· KUNDE <Stimme> als <Figur>`,
+Kundenpool Madeleine sächsisch, Bettina bayrisch, Maresi wienerisch, Markus
+berlinerisch, Zerk fränkisch). Der
+Akzent-Tag `[strong … accent]` am Blockanfang zählt nicht gegen das Budget von
+acht Tags. In KUNDE-Blöcken entfällt die Fragezeichenregel und der Sie-Verdacht —
+der Kunde siezt den Vermittler und spricht dialektgefärbt. Ob Fachbegriffe,
+Beträge und Prüfungsstoff dort hochdeutsch geschrieben sind, prüft kein Skript;
+das Prüfskript erinnert daran als Hinweis. Hinweis auch bei KUNDE-Blöcken über
+sechzig Wörtern.
 
 Seit dem 2. Dezember 2026 endet jede Folge mit Noras Outro: fester Anfang,
 danach ein Schlusssatz, der je Folge wechselt. Der Schlusssatz steht nie von
